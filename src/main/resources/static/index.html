@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa"><title>Northstar · Order desk</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">N</span><span>northstar<small>ORDER DESK</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav id="navigation">
+      <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+      <button class="nav-link" data-view="orders"><span>▤</span> Orders <i id="nav-orders">—</i></button>
+      <button class="nav-link" data-view="products"><span>◇</span> Products <i id="nav-products">—</i></button>
+      <button class="nav-link" data-view="customers"><span>◎</span> Customers <i id="nav-customers">—</i></button>
+    </nav>
+    <div class="side-foot"><span class="live-dot"></span> API connection <strong>same origin</strong></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Operations <span>/</span> <b id="crumb">Overview</b></div><div class="top-right"><span class="today" id="today"></span><span class="avatar">OD</span></div></header>
+    <section class="content">
+      <div id="notice" class="notice" hidden></div>
+      <section id="overview-view" class="view">
+        <div class="page-heading"><div><div class="eyebrow">YOUR STORE, AT A GLANCE</div><h1>Good day<span class="period">.</span></h1><p>Here’s what’s happening with your orders today.</p></div><button class="button primary" data-action="new-order">＋ Create order</button></div>
+        <div class="stats">
+          <article class="stat-card"><div class="stat-label">TOTAL ORDERS <span class="stat-icon lilac">▤</span></div><div id="stat-orders" class="stat-number">—</div><div class="stat-sub">Across all statuses</div></article>
+          <article class="stat-card"><div class="stat-label">AWAITING FULFILMENT <span class="stat-icon amber">◷</span></div><div id="stat-placed" class="stat-number">—</div><div class="stat-sub">Placed or paid</div></article>
+          <article class="stat-card"><div class="stat-label">ACTIVE PRODUCTS <span class="stat-icon blue">◇</span></div><div id="stat-products" class="stat-number">—</div><div class="stat-sub">Available in catalogue</div></article>
+          <article class="stat-card"><div class="stat-label">CUSTOMERS <span class="stat-icon green">◎</span></div><div id="stat-customers" class="stat-number">—</div><div class="stat-sub">Registered accounts</div></article>
+        </div>
+        <div class="section-heading"><div><h2>Recent orders</h2><p>Your latest customer activity</p></div><button class="text-button" data-view="orders">View all orders <span>↗</span></button></div>
+        <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>ITEMS</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="recent-orders"></tbody></table></div>
+      </section>
+
+      <section id="orders-view" class="view" hidden><div class="page-heading"><div><div class="eyebrow">SALES & FULFILMENT</div><h1>Orders<span class="period">.</span></h1><p>Track orders, update fulfilment, and review totals.</p></div><button class="button primary" data-action="new-order">＋ Create order</button></div>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="order-search" placeholder="Filter by order number"></label><select id="order-status"><option value="">All statuses</option><option>PLACED</option><option>PAID</option><option>SHIPPED</option><option>CANCELLED</option></select><button class="button quiet" id="refresh-orders">↻ Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>ITEMS</th><th>SUBTOTAL</th><th>DISCOUNT</th><th>TOTAL</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="orders-table"></tbody></table></div><div class="pager" id="orders-pager"></div>
+      </section>
+
+      <section id="products-view" class="view" hidden><div class="page-heading"><div><div class="eyebrow">CATALOGUE</div><h1>Products<span class="period">.</span></h1><p>Manage product details and stock levels.</p></div><button class="button primary" data-action="new-product">＋ Add product</button></div>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="product-search" placeholder="Search name or SKU"></label><select id="product-active"><option value="">All products</option><option value="true">Active</option><option value="false">Inactive</option></select><button class="button quiet" id="refresh-products">↻ Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>PRICE</th><th>IN STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="products-table"></tbody></table></div><div class="pager" id="products-pager"></div>
+      </section>
+
+      <section id="customers-view" class="view" hidden><div class="page-heading"><div><div class="eyebrow">PEOPLE</div><h1>Customers<span class="period">.</span></h1><p>Customer directory and order history.</p></div><button class="button primary" data-action="new-customer">＋ Add customer</button></div>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="customer-search" placeholder="Find a customer"></label><button class="button quiet" id="refresh-customers">↻ Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>PHONE</th><th>JOINED</th><th>ORDERS</th><th></th></tr></thead><tbody id="customers-table"></tbody></table></div><div class="pager" id="customers-pager"></div>
+      </section>
+    </section>
+  </main>
+  <dialog id="modal"><form id="modal-form" method="dialog"><div class="modal-head"><div><div class="eyebrow" id="modal-kicker">DETAILS</div><h2 id="modal-title">Create</h2></div><button type="button" class="close" id="modal-close">×</button></div><div id="modal-body" class="modal-body"></div><div class="modal-actions"><button type="button" class="button quiet" id="modal-cancel">Cancel</button><button type="submit" class="button primary" id="modal-submit">Save</button></div></form></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
